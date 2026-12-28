@@ -17,7 +17,7 @@ For iOS (Mac only): `npm i -D appium-xcuitest-driver@9` and `npm run test:ios`
 - features - scenarios
 - steps - step code
 - pages - locators and screen actions
-- MANUAL_TESTS.md and the Excel sheet - manual test cases
+- manual test cases are sent separately by email
 
 I used accessibility ids so the same locators work on Android and iOS. Tests wait for elements instead of sleeping, except when checking that no suggestions appear.
 
