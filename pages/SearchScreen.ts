@@ -1,6 +1,4 @@
-// All the locators and actions for the search screen are kept here.
-// The locators are assumed. "~" means accessibility id, and it works on both Android and iOS.
-// If the real app uses different ids, we only change this file.
+// locators are assumed (no app build), ~ is accessibility id
 
 class SearchScreen {
   get title() { return $('~screen-title'); }
@@ -10,10 +8,9 @@ class SearchScreen {
 
   async typeCity(text: string) {
     await this.searchBox.waitForDisplayed();
-    await this.searchBox.setValue(text); // setValue clears the box first
+    await this.searchBox.setValue(text);
   }
 
-  // Reads the text of all suggestions on screen
   async suggestionNames(): Promise<string[]> {
     const names: string[] = [];
     for (const item of await this.suggestions) {
@@ -22,10 +19,9 @@ class SearchScreen {
     return names;
   }
 
-  // Suggestions come from the internet, so we wait for the one we want
   async waitForSuggestion(city: string) {
     await browser.waitUntil(
-      // The list can redraw while we read it. If that happens, just try again.
+      // list can redraw while reading, so retry
       async () => this.suggestionNames()
         .then((names) => names.some((name) => name.startsWith(city)))
         .catch(() => false),

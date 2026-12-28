@@ -1,5 +1,3 @@
-// Settings for running the tests on an Android emulator
-
 export const config: WebdriverIO.Config = {
   runner: 'local',
   specs: ['./features/**/*.feature'],
@@ -9,13 +7,13 @@ export const config: WebdriverIO.Config = {
     platformName: 'Android',
     'appium:automationName': 'UiAutomator2',
     'appium:deviceName': 'Android Emulator',
-    'appium:app': './apps/app.apk', // put the APK here
+    'appium:app': './apps/app.apk',
   }],
 
-  services: ['appium'], // starts and stops the Appium server for us
+  services: ['appium'],
   framework: 'cucumber',
   reporters: ['spec'],
-  waitforTimeout: 15000, // longest time we wait for something to appear
+  waitforTimeout: 15000,
 
   cucumberOpts: {
     require: ['./steps/**/*.ts'],

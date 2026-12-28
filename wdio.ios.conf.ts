@@ -1,4 +1,4 @@
-// Same settings as Android, only the device part changes. Needs a Mac.
+// needs a Mac
 import { config as base } from './wdio.conf';
 
 export const config: WebdriverIO.Config = {
@@ -7,7 +7,7 @@ export const config: WebdriverIO.Config = {
     platformName: 'iOS',
     'appium:automationName': 'XCUITest',
     'appium:deviceName': 'iPhone 16',
-    'appium:app': './apps/app.app', // simulator build goes here
+    'appium:app': './apps/app.app',
   }],
   cucumberOpts: { ...base.cucumberOpts!, tags: 'not @android' },
 };
